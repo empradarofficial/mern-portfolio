@@ -168,6 +168,3 @@ export async function getAchievements() {
 export async function getProjectSlugs(): Promise<string[]> {
   return projects.map((project) => project.slug);
 }
-
-export { createContact } from "@/lib/data/contacts";
-export type { CreateContactResult } from "@/lib/data/contacts";
