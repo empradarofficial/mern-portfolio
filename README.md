@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Waqas — Portfolio
 
-## Getting Started
+Premium enterprise portfolio for **Muhammad Waqas**, Senior Software Architect (12+ years). Built as a production-ready Phase 1 static site with a data-access layer ready for CMS/database migration in Phase 2.
 
-First, run the development server:
+## Stack
+
+- Next.js 15 (App Router)
+- React 19
+- TypeScript (strict)
+- Tailwind CSS v4
+- shadcn/ui
+- Framer Motion
+- Lucide Icons
+- next-themes
+- React Hook Form + Zod
+- Supabase (contact form persistence)
+- ESLint + Prettier
+
+## Getting started
 
 ```bash
+cd portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start development server (Turbopack) |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | TypeScript check |
+| `npm run format` | Prettier write |
+| `npm run format:check` | Prettier check |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+  app/                 # Routes (App Router)
+  components/
+    common/            # Shared UI primitives
+    layout/            # Navbar, footer
+    sections/          # Page sections
+    portfolio/         # Portfolio-specific
+    ui/                # shadcn/ui
+  data/                # Static content modules
+  lib/
+    data/              # Data access layer (swap for Prisma/CMS later)
+    seo/               # Metadata + JSON-LD
+    animations/        # Framer Motion variants
+    validations/       # Zod schemas
+  hooks/
+  types/
+  utils/
+public/
+  images/
+  resume/
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content updates
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Personal bio (single source of truth):** edit `src/constants/bio.ts` for name, email, resume filename, LinkedIn, GitHub, portfolio URL, location, and availability. Site config and SEO derive from it.
 
-## Deploy on Vercel
+Other content lives under `src/data/` — components should not hardcode copy.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `site.ts` — SEO defaults, hero, stats (uses `BIO` constants)
+- `projects.ts` — portfolio case studies
+- `experience.ts` — career timeline
+- `skills.ts` — skill categories
+- `services.ts` — service offerings
+- `testimonials.ts`, `certifications.ts`, `navigation.ts`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+UI consumes data only through `src/lib/data` so Phase 2 can replace static modules with Prisma, an API, or a CMS without rewriting pages.
+
+## Theme
+
+Light/dark themes via `next-themes` (persisted in `localStorage` under `mw-portfolio-theme`).
+
+Brand colors:
+
+- Primary `#2563EB`
+- Secondary `#7C3AED`
+- Accent `#06B6D4`
+- Background light `#FAFAFA` / dark `#0A0A0A`
+
+Typography: Space Grotesk (headings) + Inter (body).
+
+## Contact form
+
+`POST /api/contact` validates with Zod and persists to the Supabase `contact` table via the service role key.
+
+1. Create a Supabase project and run `supabase/migrations/001_create_contact.sql` in the SQL Editor.
+2. Copy `.env.example` → `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
+3. Restart `npm run dev`.
+
+## SEO
+
+- Dynamic Metadata API + Open Graph / Twitter cards
+- `sitemap.xml` / `robots.txt`
+- JSON-LD: Person, WebSite, Breadcrumb, FAQ, CreativeWork (projects)
+
+Update `siteConfig.url` in `src/data/site.ts` before production.
+
+## Phase 2 readiness
+
+Architecture is prepared for (not implemented):
+
+- Admin dashboard + auth
+- Blog CMS + media upload
+- Newsletter, analytics, search
+- AI chatbot
+
+Contact submissions already persist to Supabase (`contact` table).
+
+## License
+
+Private portfolio — all rights reserved.
+# mern-portfolio
