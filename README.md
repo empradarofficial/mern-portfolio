@@ -13,7 +13,7 @@ Premium enterprise portfolio for **Muhammad Waqas**, Senior Software Architect (
 - Lucide Icons
 - next-themes
 - React Hook Form + Zod
-- Supabase (contact form persistence)
+- Prisma + Supabase Postgres (contact form)
 - ESLint + Prettier
 
 ## Getting started
@@ -93,11 +93,26 @@ Typography: Space Grotesk (headings) + Inter (body).
 
 ## Contact form
 
-`POST /api/contact` validates with Zod and persists to the Supabase `contact` table via the service role key.
+`POST /api/contact` validates with Zod and saves via Prisma to Supabase Postgres (`contact` table).
 
-1. Create a Supabase project and run `supabase/migrations/001_create_contact.sql` in the SQL Editor.
-2. Copy `.env.example` → `.env.local` and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY`.
-3. Restart `npm run dev`.
+1. Copy `.env.example` → `.env.local` (or update existing).
+2. Set a single direct `DATABASE_URL` from Supabase → **Project Settings → Database → Connect → URI (Direct)**:
+
+```bash
+DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@db.YOUR_PROJECT_REF.supabase.co:5432/postgres?sslmode=require"
+```
+
+URL-encode special characters in the password (e.g. `&` → `%26`).
+
+3. Run migrations:
+
+```bash
+npm run db:migrate
+```
+
+4. Restart `npm run dev`.
+
+Useful scripts: `db:generate`, `db:migrate`, `db:deploy` (production), `db:studio`.
 
 ## SEO
 
@@ -116,9 +131,8 @@ Architecture is prepared for (not implemented):
 - Newsletter, analytics, search
 - AI chatbot
 
-Contact submissions already persist to Supabase (`contact` table).
+Contact submissions persist to Supabase Postgres via Prisma (`contact` table).
 
 ## License
 
 Private portfolio — all rights reserved.
-# mern-portfolio

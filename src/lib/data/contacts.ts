@@ -1,4 +1,4 @@
-import { getSupabaseAdmin } from "@/lib/supabase/admin";
+import { prisma } from "@/lib/prisma";
 import type { ContactFormValues } from "@/lib/validations/contact";
 
 export type CreateContactResult =
@@ -12,27 +12,24 @@ export type CreateContactResult =
 export async function createContact(
   data: ContactFormValues,
 ): Promise<CreateContactResult> {
-  const supabase = getSupabaseAdmin();
+  try {
+    const row = await prisma.contact.create({
+      data: {
+        name: data.name.trim(),
+        email: data.email.trim().toLowerCase(),
+        company: data.company?.trim() || null,
+        subject: data.subject.trim(),
+        message: data.message.trim(),
+      },
+      select: { id: true },
+    });
 
-  const { data: row, error } = await supabase
-    .from("contact")
-    .insert({
-      name: data.name.trim(),
-      email: data.email.trim().toLowerCase(),
-      company: data.company?.trim() || null,
-      subject: data.subject.trim(),
-      message: data.message.trim(),
-    })
-    .select("id")
-    .single();
-
-  if (error) {
-    console.error("[contact] supabase insert failed:", error.message);
+    return { ok: true, id: row.id };
+  } catch (error) {
+    console.error("[contact] prisma insert failed:", error);
     return {
       ok: false,
       message: "Unable to save your message. Please try again.",
     };
   }
-
-  return { ok: true, id: row.id };
 }

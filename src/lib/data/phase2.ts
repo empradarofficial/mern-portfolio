@@ -10,7 +10,7 @@
  * Analytics        → provider in layout (plausible/posthog)
  * AI Chatbot       → src/components/chat + API route
  * Search           → pagefind / Algolia / pg full-text
- * Contact Mgmt     → ✅ persist ContactForm via Supabase (`contact` table)
+ * Contact Mgmt     → ✅ persist ContactForm via Prisma + Supabase Postgres (`contact` table)
  *
  * UI imports data only from @/lib/data — keep that boundary.
  */
